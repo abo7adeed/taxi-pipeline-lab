@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+build/
+dist/
+*.egg-info/
+data/raw/*.parquet
+data/raw/*.csv
+data/warehouse.duckdb
+data/duckdb_tmp/
+data/raw/revisions/
+
+.tmp/

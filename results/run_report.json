@@ -1,0 +1,184 @@
+{
+  "first_pass": [
+    {
+      "duplicate_rows": 31109,
+      "inserted": 2922010,
+      "month": "2024-01",
+      "quarantine_reasons": {
+        "distance_out_of_range": 31,
+        "dropoff_not_after_pickup": 866,
+        "fare_out_of_range": 10610,
+        "timestamp_outside_window": 4
+      },
+      "quarantined": 11505,
+      "source_rows": 2964624,
+      "unchanged": 0,
+      "updated": 0
+    },
+    {
+      "duplicate_rows": 31632,
+      "inserted": 2964124,
+      "month": "2024-02",
+      "quarantine_reasons": {
+        "distance_out_of_range": 44,
+        "dropoff_not_after_pickup": 802,
+        "fare_out_of_range": 10921,
+        "timestamp_outside_window": 2
+      },
+      "quarantined": 11769,
+      "source_rows": 3007526,
+      "unchanged": 1,
+      "updated": 0
+    }
+  ],
+  "idempotency": {
+    "checksum_after_first_pass": "5886134:54172375180677852134382437",
+    "checksum_after_rerun": "5886134:54172375180677852134382437",
+    "checksum_unchanged": true,
+    "inserted_on_rerun": 0,
+    "updated_on_rerun": 0
+  },
+  "marts": {
+    "checksum_after": "fct_daily:62:5886136:160263036.73|fct_zone_day:13450:5886136:160263036.73",
+    "checksum_before": "fct_daily:62:5886136:160263036.73|fct_zone_day:13450:5886136:160263036.73",
+    "rebuild_changed_nothing": true,
+    "rows": {
+      "fct_daily": 62,
+      "fct_zone_day": 13450
+    }
+  },
+  "months": [
+    "2024-01",
+    "2024-02"
+  ],
+  "quality": {
+    "checks": [
+      {
+        "description": "the business key is unique after the load",
+        "expected": "0",
+        "name": "duplicate_trip_keys",
+        "passed": true,
+        "value": 0
+      },
+      {
+        "description": "every trip has a pickup time",
+        "expected": "0",
+        "name": "null_pickup_timestamp",
+        "passed": true,
+        "value": 0
+      },
+      {
+        "description": "every trip ends after it starts",
+        "expected": "0",
+        "name": "dropoff_before_pickup",
+        "passed": true,
+        "value": 0
+      },
+      {
+        "description": "no negative distances",
+        "expected": "0",
+        "name": "negative_distance",
+        "passed": true,
+        "value": 0
+      },
+      {
+        "description": "fares stay inside the quarantine bounds",
+        "expected": "0",
+        "name": "fare_outside_bounds",
+        "passed": true,
+        "value": 0
+      },
+      {
+        "description": "every pickup zone exists in the zone dimension",
+        "expected": "0",
+        "name": "orphan_pickup_zone",
+        "passed": true,
+        "value": 0
+      },
+      {
+        "description": "one row per day in the daily mart",
+        "expected": "0",
+        "name": "duplicate_dates_in_daily_mart",
+        "passed": true,
+        "value": 0
+      },
+      {
+        "description": "daily revenue is not negative",
+        "expected": "0",
+        "name": "negative_revenue_in_daily_mart",
+        "passed": true,
+        "value": 0
+      }
+    ],
+    "passed": 8,
+    "quarantine": {
+      "loaded": 5886136,
+      "passed": true,
+      "quarantined": 23278,
+      "rate": 0.003939,
+      "threshold": 0.02
+    },
+    "total": 8
+  },
+  "rerun": [
+    {
+      "duplicate_rows": 31109,
+      "inserted": 0,
+      "month": "2024-01",
+      "quarantine_reasons": {
+        "distance_out_of_range": 31,
+        "dropoff_not_after_pickup": 866,
+        "fare_out_of_range": 10610,
+        "timestamp_outside_window": 4
+      },
+      "quarantined": 11505,
+      "source_rows": 2964624,
+      "unchanged": 2922010,
+      "updated": 0
+    },
+    {
+      "duplicate_rows": 31632,
+      "inserted": 0,
+      "month": "2024-02",
+      "quarantine_reasons": {
+        "distance_out_of_range": 44,
+        "dropoff_not_after_pickup": 802,
+        "fare_out_of_range": 10921,
+        "timestamp_outside_window": 2
+      },
+      "quarantined": 11769,
+      "source_rows": 3007526,
+      "unchanged": 2964125,
+      "updated": 0
+    }
+  ],
+  "revision": {
+    "duplicate_rows": 31632,
+    "inserted": 2,
+    "month": "2024-02",
+    "quarantine_reasons": {
+      "distance_out_of_range": 44,
+      "dropoff_not_after_pickup": 802,
+      "fare_out_of_range": 10923,
+      "timestamp_outside_window": 2
+    },
+    "quarantined": 11771,
+    "source_rows": 3007526,
+    "unchanged": 2963646,
+    "updated": 475
+  },
+  "revision_check": {
+    "checksum_changed": true,
+    "duplicate_keys_after_revision": 0,
+    "month": "2024-02",
+    "rows_updated": 475
+  },
+  "runtime_seconds": 94.1,
+  "totals": {
+    "duplicate_rows": 62741,
+    "loaded_rows": 5886136,
+    "quarantined_rows": 23274,
+    "source_rows": 5972150
+  },
+  "zone_rows": 265
+}
